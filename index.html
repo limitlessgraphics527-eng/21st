@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tonasia Birthday Gift Card</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Segoe UI',Arial,sans-serif;
+overflow:hidden;
+background:linear-gradient(135deg,#ffd6eb,#fff3f9,#ffffff);
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:18px;
+}
+
+/* FLOATING HEARTS */
+
+.float{
+position:fixed;
+bottom:-40px;
+font-size:24px;
+animation:floatUp linear infinite;
+pointer-events:none;
+z-index:1;
+opacity:.9;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0) rotate(0deg);opacity:0;}
+15%{opacity:1;}
+100%{transform:translateY(-120vh) rotate(360deg);opacity:0;}
+}
+
+/* MAIN LOCK SCREEN */
+
+.lockScreen{
+position:relative;
+z-index:2;
+width:100%;
+max-width:1000px;
+text-align:center;
+}
+
+/* FULL CHEQUE IMAGE */
+
+.chequeImage{
+width:100%;
+border-radius:28px;
+box-shadow:
+0 25px 60px rgba(255,79,157,.25),
+0 0 0 5px rgba(255,255,255,.65);
+border:2px solid #ffafd2;
+display:block;
+}
+
+/* BUTTON AREA */
+
+.unlockPanel{
+margin:18px auto 0;
+width:100%;
+max-width:520px;
+background:rgba(255,255,255,.88);
+border:2px solid #ffafd2;
+border-radius:24px;
+padding:18px;
+box-shadow:0 15px 35px rgba(255,79,157,.18);
+backdrop-filter:blur(6px);
+}
+
+.openBtn,
+.unlockBtn{
+width:100%;
+padding:16px;
+border:none;
+border-radius:18px;
+font-size:17px;
+font-weight:900;
+cursor:pointer;
+transition:.3s;
+}
+
+.openBtn:hover,
+.unlockBtn:hover{
+transform:scale(1.02);
+}
+
+.openBtn{
+background:linear-gradient(135deg,#ff4f9d,#ff8fc3);
+color:white;
+box-shadow:0 10px 25px rgba(255,79,157,.3);
+}
+
+.unlockBtn{
+background:white;
+color:#d91f73;
+border:2px solid #ff80b5;
+margin-top:12px;
+}
+
+#unlockSection{
+display:none;
+margin-top:14px;
+animation:fadeIn .6s ease forwards;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(12px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+input{
+width:100%;
+padding:15px;
+border-radius:16px;
+border:2px solid #ff8fc3;
+font-size:16px;
+outline:none;
+text-align:center;
+background:white;
+}
+
+#error{
+margin-top:10px;
+font-weight:bold;
+color:#d80057;
+}
+
+/* SURPRISE SECTION */
+
+.contentBox{
+display:none;
+position:relative;
+z-index:2;
+max-width:520px;
+width:100%;
+background:linear-gradient(135deg,#fff,#ffe5f1,#fff);
+padding:24px;
+border-radius:30px;
+text-align:center;
+border:2px solid #ffb3d3;
+box-shadow:0 20px 45px rgba(255,79,157,.22);
+}
+
+.contentBox h1{
+font-size:34px;
+color:#d91f73;
+}
+
+.contentBox p{
+margin-top:10px;
+font-size:16px;
+font-weight:600;
+color:#7a2148;
+}
+
+video{
+width:100%;
+margin-top:18px;
+border-radius:24px;
+border:3px solid #ff9dc8;
+background:black;
+}
+
+.brand{
+margin-top:16px;
+font-size:13px;
+color:#9b2f62;
+}
+
+.brand span{
+font-weight:bold;
+color:#d63384;
+}
+
+@media(max-width:600px){
+body{
+padding:12px;
+align-items:flex-start;
+padding-top:35px;
+}
+
+.chequeImage{
+border-radius:18px;
+}
+
+.unlockPanel{
+padding:14px;
+border-radius:20px;
+}
+
+.contentBox h1{
+font-size:28px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="giftSound" preload="auto" loop>
+<source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<div class="lockScreen" id="passwordBox">
+
+<img class="chequeImage" src="cheque-board.png" alt="Birthday Cheque Gift Card">
+
+<div class="unlockPanel">
+
+<button class="openBtn" onclick="startGift()">
+💖 Tap To Open Your Birthday Cheque
+</button>
+
+<div id="unlockSection">
+
+<input
+type="password"
+id="passwordInput"
+placeholder="Enter Birthday Password"
+/>
+
+<button class="unlockBtn" onclick="unlockSurprise()">
+🔓 Unlock Birthday Surprise
+</button>
+
+<p id="error"></p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="contentBox" id="contentBox">
+
+<h1>Happy 21st Birthday 🎂💖</h1>
+
+<p>
+Your birthday surprise has officially been unlocked ✨
+Wishing you endless happiness, blessings and love always.
+</p>
+
+<video
+id="bdayVideo"
+controls
+autoplay
+loop
+playsinline
+>
+<source src="video.mp4" type="video/mp4">
+</video>
+
+<div class="brand">
+Created by <span>Limitless Graphics by Thea</span>
+</div>
+
+</div>
+
+<script>
+const correctPassword = "Faith21";
+
+const giftSound = document.getElementById("giftSound");
+const video = document.getElementById("bdayVideo");
+
+window.addEventListener("load",()=>{
+giftSound.volume=.8;
+giftSound.play().catch(()=>{});
+});
+
+function startGift(){
+
+giftSound.currentTime=0;
+giftSound.play().catch(()=>{});
+
+document.getElementById("unlockSection").style.display="block";
+
+}
+
+function unlockSurprise(){
+
+const input=document.getElementById("passwordInput").value;
+const error=document.getElementById("error");
+
+if(input===correctPassword){
+
+giftSound.pause();
+giftSound.currentTime=0;
+
+document.getElementById("passwordBox").style.display="none";
+document.getElementById("contentBox").style.display="block";
+
+video.play().catch(()=>{});
+
+error.innerText="";
+
+}else{
+error.innerText="Incorrect Birthday Password";
+}
+
+}
+
+function createFloat(){
+
+const item=document.createElement("div");
+item.className="float";
+
+const icons=["✨","💕","🎀","💖","🌸"];
+
+item.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+item.style.left=Math.random()*100+"vw";
+item.style.fontSize=(18+Math.random()*24)+"px";
+item.style.animationDuration=(6+Math.random()*5)+"s";
+
+document.body.appendChild(item);
+
+setTimeout(()=>{
+item.remove();
+},12000);
+
+}
+
+setInterval(createFloat,500);
+</script>
+
+</body>
+</html>
